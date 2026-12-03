@@ -87,3 +87,4 @@ theorem PEqualNP.Outside.L_meta_132548 : ∀ C : PEqualNP.CircuitLowerBounds.Cir
   have t3 : (18446312472698582886 : Nat).testBit (PEqualNP.MetaComplexity.tableIndex (fun j : Fin 6 => Nat.testBit 31 j.val)) = false := by decide +kernel
   exact PEqualNP.Outside.L_meta_132548_aux.two_not_floor C fan _ _ _ _
     (by decide) (by decide) (by decide) (e0.trans t0) (e1.trans t1) (e2.trans t2) (e3.trans t3)
+
