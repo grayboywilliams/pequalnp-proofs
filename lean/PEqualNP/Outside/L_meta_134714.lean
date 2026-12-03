@@ -73,6 +73,8 @@ theorem two_not_floor (C : Circuit) (fan : FanInTwo C) (x0 x1 x2 x3 : Fin 6 → 
   have : 2 ^ PEqualNP.NotBracket.notCount C ≤ 2 ^ 1 := Nat.pow_le_pow_right (by norm_num) hk1
   omega
 
+theorem pad_134714 : True := trivial
+
 end PEqualNP.Outside.L_meta_134714_aux
 
 theorem PEqualNP.Outside.L_meta_134714 : ∀ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.FanInTwo C → (∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = (12682048585701658128 : Nat).testBit (PEqualNP.MetaComplexity.tableIndex x)) → 2 ≤ PEqualNP.NotBracket.notCount C := by
