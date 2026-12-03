@@ -4305,3 +4305,4 @@ open PEqualNP.Outside.V_meta_127971__k11_aux in
 theorem PEqualNP.Outside.V_meta_127971__k11 : PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (16710578994648917775 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) 11 ∧
   ∀ t : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (16710578994648917775 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) t → 11 ≤ t := by
   exact ⟨⟨witness, by simp [witness, PEqualNP.MetaComplexity.FanInTwo], by decide, by decide +kernel⟩, lower⟩
+
