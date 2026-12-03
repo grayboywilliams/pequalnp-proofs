@@ -88,3 +88,4 @@ theorem PEqualNP.Outside.L_meta_132702 : ∀ C : PEqualNP.CircuitLowerBounds.Cir
   exact PEqualNP.Outside.L_meta_132702_aux.two_not_floor C fan _ _ _ _
     (by decide) (by decide) (by decide) (e0.trans t0) (e1.trans t1) (e2.trans t2) (e3.trans t3)
 
+
