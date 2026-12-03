@@ -4965,3 +4965,4 @@ theorem PEqualNP.Outside.L_meta_131468 : (∀ C : PEqualNP.CircuitLowerBounds.Ci
     have hno : ¬ D.size ≤ 10 := fun hs =>
       PEqualNP.Outside.L_meta_131468.iroot D.size (Nat.lt_succ_of_le hs) (PEqualNP.Outside.L_meta_131468.bridge D hD hf)
     omega
+
