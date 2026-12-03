@@ -3103,3 +3103,4 @@ end PEqualNP.Outside.V_meta_129474__k12
 theorem PEqualNP.Outside.V_meta_129474__k12 : PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (3684560234460412042 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) 12 ∧
   ∀ t : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (3684560234460412042 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) t → 12 ≤ t :=
   ⟨PEqualNP.Outside.V_meta_129474__k12.LB.upper, PEqualNP.Outside.V_meta_129474__k12.LB.lower⟩
+
