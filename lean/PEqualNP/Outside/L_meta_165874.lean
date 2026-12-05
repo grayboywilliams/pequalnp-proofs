@@ -13,3 +13,4 @@ end PEqualNP.Outside.L_meta_165874_aux
 
 theorem PEqualNP.Outside.L_meta_165874 : PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (57170310673407 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) 6 := by
   exact ⟨PEqualNP.Outside.L_meta_165874_aux.C0, PEqualNP.Outside.L_meta_165874_aux.fan, by decide, by decide +kernel⟩
+
