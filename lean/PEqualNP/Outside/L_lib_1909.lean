@@ -232,26 +232,26 @@ theorem PEqualNP.Outside.L_lib_1909 :
       letI : ∀ P : Prop, Decidable P := Classical.propDecidable
 ∀ p n : Nat,
 let V := Fin p
-let Mask := Finset V
-let Edge := V × V
-let edges := (Finset.univ : Finset Edge).filter (fun e => e.1 < e.2)
-∀ M ⊆ edges,
+  let Mask := Finset V
+  let Edge := V × V
+  let edges := (Finset.univ : Finset Edge).filter (fun e => e.1 < e.2)
+  ∀ M ⊆ edges,
 let same := fun (e : Edge) (X : Mask) => (e.1 ∈ X ↔ e.2 ∈ X)
-let mass : Finset Edge → Mask → Nat := fun F X => F.prod (fun e => if same e X then 2 else 1)
-let P : Finset Edge → Finset Mask → Mask → ℚ := fun F Q X =>
+  let mass : Finset Edge → Mask → Nat := fun F X => F.prod (fun e => if same e X then 2 else 1)
+  let P : Finset Edge → Finset Mask → Mask → ℚ := fun F Q X =>
   if X ∈ Q then (mass F X : ℚ) / ((Q.sum (mass F) : Nat) : ℚ) else 0
-let Trace := Fin n → Mask
-∀ Q : Fin n → Trace → Finset Mask,
+  let Trace := Fin n → Mask
+  ∀ Q : Fin n → Trace → Finset Mask,
 (∀ i t, (Q i t).Nonempty) → (∀ (i : Fin n) (s t : Trace),
   (∀ j : Fin n, j < i → s j = t j) → Q i s = Q i t) →
 ∀ (t : Trace) (G : Finset Edge), G ⊆ M →
 let law : Finset Edge → ℚ := fun F => Finset.univ.prod (fun i => P F (Q i t) (t i))
-let total := M.powerset.sum law
-let count := fun e : Edge => ((Finset.univ : Finset (Fin n)).filter (fun i =>
+  let total := M.powerset.sum law
+  let count := fun e : Edge => ((Finset.univ : Finset (Fin n)).filter (fun i =>
   (∃ X ∈ Q i t, same e X) ∧ (∃ Y ∈ Q i t, ¬same e Y) ∧
   (same e (t i) ↔ e ∈ G))).card
-let weight : Edge → ℚ := fun e => (2 : ℚ)^(count e)
-(∀ j : Nat, ((M.powerset.filter (fun F => ((F \ G) ∪ (G \ F)).card ≤ j)).sum law) *
+  let weight : Edge → ℚ := fun e => (2 : ℚ)^(count e)
+  (∀ j : Nat, ((M.powerset.filter (fun F => ((F \ G) ∪ (G \ F)).card ≤ j)).sum law) *
   M.prod (fun e => 1+weight e) ≤ total *
   ((M.powerset.filter (fun T => T.card ≤ j)).sum (fun T => (M \ T).prod weight))) ∧
 law G * (1+(2 : ℚ)^n)^M.card ≤ total * ((2 : ℚ)^n)^M.card := by
