@@ -149,7 +149,7 @@ theorem best_disjoint {V I : Type} [DecidableEq V] {W T : Finset V} {u v : V}
   have subeq := Finset.eq_of_subset_of_card_le (Finset.sdiff_subset : A \ B ⊆ A) ((hA.2 _ ha).2 he)
   exact Finset.sdiff_eq_self_iff_disjoint.mp subeq
 
-open scoped symmDiff
+open symmDiff
 
 abbrev Edge (V : Type) := V × V
 abbrev Sheet (V : Type) := Finset (Edge V)
