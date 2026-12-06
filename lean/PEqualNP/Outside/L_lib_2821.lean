@@ -3,7 +3,7 @@ import PEqualNP.Defs
 
 namespace PEqualNP.Outside.L_lib_2821_aux
 
-open scoped symmDiff
+open symmDiff
 
 private def ways (a : ℕ) (z : ℤ) : ℕ :=
   if z < 0 then 0 else Nat.choose a z.toNat
