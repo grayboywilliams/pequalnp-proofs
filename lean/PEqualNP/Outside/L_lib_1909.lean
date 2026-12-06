@@ -354,3 +354,4 @@ law G * (1+(2 : ℚ)^n)^M.card ≤ total * ((2 : ℚ)^n)^M.card := by
     refine ⟨hw e, pow_le_pow_right₀ (by norm_num) ?_⟩
     have hc := Finset.card_filter_le (Finset.univ : Finset (Fin n)) (detect e)
     simpa [count, detect] using hc
+
