@@ -293,13 +293,13 @@ theorem PEqualNP.Outside.L_lib_2025 :
     letI : ∀ P : Prop, Decidable P := Classical.propDecidable
 ∀ a b : Nat,
 let L := Fin a
-let R := Fin b
-let Board := Finset (L × R)
-let Site := Sum L R
-let Mask := Finset Site
-let Pin := Site → Option Bool
-let Reply := Option (Mask × Mask)
-let ans := fun (D : Board) (u : Pin) =>
+  let R := Fin b
+  let Board := Finset (L × R)
+  let Site := Sum L R
+  let Mask := Finset Site
+  let Pin := Site → Option Bool
+  let Reply := Option (Mask × Mask)
+  let ans := fun (D : Board) (u : Pin) =>
   let fam := (Finset.univ : Finset Mask).filter (fun W =>
     (∀ v, u v = none ∨ u v = some (decide (v ∈ W))) ∧
     ∀ i j, (i,j) ∉ D → Sum.inl i ∈ W → Sum.inr j ∈ W)
@@ -307,15 +307,15 @@ let ans := fun (D : Board) (u : Pin) =>
     (Finset.univ : Mask).filter (fun v => ∀ W ∈ fam, v ∈ W),
     (Finset.univ : Mask).filter (fun v => ∃ W ∈ fam, v ∈ W))
   else (none : Reply)
-∀ (H : Board) (u : Pin),
+  ∀ (H : Board) (u : Pin),
 let P := (Finset.univ : Finset L).filter (fun i => u (Sum.inl i) = some true)
-let N := (Finset.univ : Finset R).filter (fun j => u (Sum.inr j) = some false)
-let essential := H.filter (fun h => ∃ D ⊆ H, h ∉ D ∧ ans D u ≠ ans (insert h D) u)
-let visible := H.filter (fun h =>
+  let N := (Finset.univ : Finset R).filter (fun j => u (Sum.inr j) = some false)
+  let essential := H.filter (fun h => ∃ D ⊆ H, h ∉ D ∧ ans D u ≠ ans (insert h D) u)
+  let visible := H.filter (fun h =>
   (h.1 ∈ P ∧ h.2 ∈ N) ∨
   (h.1 ∈ P ∧ u (Sum.inr h.2) = none ∧ ∀ i ∈ P, (i,h.2) ∈ H) ∨
   (h.2 ∈ N ∧ u (Sum.inl h.1) = none ∧ ∀ j ∈ N, (h.1,j) ∈ H))
-essential = if P.product N ⊆ H then visible else ∅ := by
+  essential = if P.product N ⊆ H then visible else ∅ := by
   intro a b
   dsimp only
   intro H u
