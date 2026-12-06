@@ -419,13 +419,13 @@ theorem PEqualNP.Outside.L_lib_2217 :
     letI : ∀ P : Prop, Decidable P := Classical.propDecidable
 ∀ a b h n e z : Nat,
 let L := Fin a
-let R := Fin b
-let Board := Finset (L × R)
-let Site := Sum L R
-let Mask := Finset Site
-let Pin := Site → Option Bool
-let Reply := Option (Mask × Mask)
-let ans := fun (G : Board) (u : Pin) =>
+  let R := Fin b
+  let Board := Finset (L × R)
+  let Site := Sum L R
+  let Mask := Finset Site
+  let Pin := Site → Option Bool
+  let Reply := Option (Mask × Mask)
+  let ans := fun (G : Board) (u : Pin) =>
   let fam := (Finset.univ : Finset Mask).filter (fun W =>
     (∀ v, u v = none ∨ u v = some (decide (v ∈ W))) ∧
     ∀ i j, (i,j) ∈ G → Sum.inl i ∈ W → Sum.inr j ∈ W)
@@ -433,15 +433,15 @@ let ans := fun (G : Board) (u : Pin) =>
     (Finset.univ : Mask).filter (fun v => ∀ W ∈ fam, v ∈ W),
     (Finset.univ : Mask).filter (fun v => ∃ W ∈ fam, v ∈ W))
   else (none : Reply)
-∀ (U : Board) (old : Fin h → Pin) (log : Fin h → Reply) (bank : Fin n → Pin),
+  ∀ (U : Board) (old : Fin h → Pin) (log : Fin h → Reply) (bank : Fin n → Pin),
 let fits := fun G : Board => G ⊆ U ∧ ∀ t, ans G (old t) = log t
-let P := U.filter (fun x => ∃ G : Board, fits G ∧ x ∈ G)
-let T := Fin n → Option Reply
-let decode := ∃ g : T → Board, ∀ G : Board, fits G → ∀ t : T,
+  let P := U.filter (fun x => ∃ G : Board, fits G ∧ x ∈ G)
+  let T := Fin n → Option Reply
+  let decode := ∃ g : T → Board, ∀ G : Board, fits G → ∀ t : T,
   ((Finset.univ : Finset (Fin n)).filter (fun i => (t i).isNone)).card ≤ z →
   ((Finset.univ : Finset (Fin n)).filter (fun i => (t i).isSome ∧ t i ≠ some (ans G (bank i)))).card ≤ e →
   g t = G
-(∃ G : Board, fits G) →
+  (∃ G : Board, fits G) →
   fits P ∧
   (∀ x ∈ P, (∃ G : Board, fits G ∧ x ∉ G) ↔ fits (P.erase x)) ∧
   (decode ↔ ∀ x ∈ P, fits (P.erase x) →
