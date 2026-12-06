@@ -1115,3 +1115,4 @@ let D := (((Finset.univ : Finset (Finset (Fin m))).filter
     congr 3 <;> apply congrArg List.ofFn <;> funext i <;> exact dec_same _ _ _
   rw [he]
   simpa only [hbd,hword,Finset.subset_iff,Finset.mem_inter] using hr (A,B) w
+
