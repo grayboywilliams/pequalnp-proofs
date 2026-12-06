@@ -522,15 +522,15 @@ end PEqualNP.Outside.L_lib_25610_aux
 theorem PEqualNP.Outside.L_lib_25610 :
     ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K],
 let v := Fintype.card K
-∀ s : Nat, 5 ≤ s → Odd s → v = s^2 →
+  ∀ s : Nat, 5 ≤ s → Odd s → v = s^2 →
 ∀ g : K, g ≠ 0 → (∀ t : K, t ≠ 0 → ∃ e < v-1, g^e = t) →
 letI : ∀ q : Prop, Decidable q := Classical.propDecidable
-let h := (v-1)/2
-let win := fun (j : Nat) => (Finset.range h).filter (fun a =>
+  let h := (v-1)/2
+  let win := fun (j : Nat) => (Finset.range h).filter (fun a =>
   ¬IsSquare (g^(2*j)-g^(2*a)))
-let A := fun (f : Nat → ℤ) (j : Nat) => ∑ a ∈ win j, f a
-let lines := (s+1)/2
-∀ t : Nat, 0 < t → t ∣ s-1 → Nat.gcd (s-1) lines ∣ t →
+  let A := fun (f : Nat → ℤ) (j : Nat) => ∑ a ∈ win j, f a
+  let lines := (s+1)/2
+  ∀ t : Nat, 0 < t → t ∣ s-1 → Nat.gcd (s-1) lines ∣ t →
  let N := h/t
  let d := Nat.gcd N (s-1)
  ∀ f : Nat → ℤ, (∀ j < h, f j = f (j % N)) →
