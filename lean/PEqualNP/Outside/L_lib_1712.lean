@@ -125,9 +125,9 @@ private def pull {α β : Type} [Fintype α] (f : α → β) (S : Finset β) : F
   bag fun i => f i ∈ S
 
 private theorem mem_pull {α β : Type} [Fintype α] (f : α → β) (S : Finset β) (i : α) :
-    i ∈ pull f S ↔ f i ∈ S := mem_bag
+      i ∈ pull f S ↔ f i ∈ S := mem_bag
 
-private def pack {n p : ℕ} (C : Cover n) (M T : Cover p) : Cover (n+2*p) :=
+  private def pack {n p : ℕ} (C : Cover n) (M T : Cover p) : Cover (n+2*p) :=
   C.map (base n p) ∪ M.map (middle n p) ∪ T.map (terminal n p)
 
 private theorem mem_base_pack {n p : ℕ} {C : Cover n} {M T : Cover p} (x : Fin n) :
@@ -753,42 +753,42 @@ end
 end PEqualNP.Outside.L_lib_1712_aux
 
 theorem PEqualNP.Outside.L_lib_1712 :
-    letI : ∀ P : Prop, Decidable P := Classical.propDecidable
+      letI : ∀ P : Prop, Decidable P := Classical.propDecidable
   let hit := fun {n : Nat} (G : Finset (Fin n × Fin n)) (C : Finset (Fin n)) =>
-  ∀ edge ∈ G, edge.1 ∈ C ∨ edge.2 ∈ C
+    ∀ edge ∈ G, edge.1 ∈ C ∨ edge.2 ∈ C
   let simple := fun {n : Nat} (G : Finset (Fin n × Fin n)) => ∀ edge ∈ G, edge.1 < edge.2
   let budget := fun {n : Nat} (G : Finset (Fin n × Fin n)) (d : Nat) =>
-  ∃ D S : Finset (Fin n), D.card ≤ d ∧ ∀ edge ∈ G,
-    edge.1 ∉ D → edge.2 ∉ D → (edge.1 ∈ S ↔ edge.2 ∉ S)
+    ∃ D S : Finset (Fin n), D.card ≤ d ∧ ∀ edge ∈ G,
+      edge.1 ∉ D → edge.2 ∉ D → (edge.1 ∈ S ↔ edge.2 ∉ S)
   ∀ (p : Nat) (a : Fin p → Nat) (copies : Finset (Fin p) → Nat), (∀ i, 0 < a i) →
-let masks := (Finset.univ : Finset (Finset (Fin p))).filter (fun U => 0 < copies U)
+  let masks := (Finset.univ : Finset (Finset (Fin p))).filter (fun U => 0 < copies U)
   masks.Nonempty →
-let ground := fun {n : Nat} (G : Finset (Fin n × Fin n)) (s : Fin p → Fin n)
-    (w : Fin n → Nat) =>
-  ∀ X : Finset (Fin p), (Finset.univ.filter (fun C : Finset (Fin n) =>
-    hit G C ∧ (Finset.univ.filter (fun i => s i ∉ C)) = X ∧
-    ∀ T, hit G T → C.sum w ≤ T.sum w)).card = copies X
+  let ground := fun {n : Nat} (G : Finset (Fin n × Fin n)) (s : Fin p → Fin n)
+      (w : Fin n → Nat) =>
+    ∀ X : Finset (Fin p), (Finset.univ.filter (fun C : Finset (Fin n) =>
+      hit G C ∧ (Finset.univ.filter (fun i => s i ∉ C)) = X ∧
+      ∀ T, hit G T → C.sum w ≤ T.sum w)).card = copies X
   let pooled := fun {n : Nat} (G : Finset (Fin n × Fin n)) (s : Fin p → Fin n)
-    (w : Fin n → Nat) =>
-  (∀ i, w (s i) = a i) ∧ ∃ K : Nat,
-  (∀ l, (∃ C, hit G C ∧ C.sum w ≤ l) ↔ K ≤ l) ∧
-  ∀ (t : Nat) (A : Finset (Fin p × Fin t)) (F : Finset (Fin t × Fin t)), simple F →
-    let residual := fun (U : Finset (Fin p)) (T : Finset (Fin p) × Finset (Fin t)) =>
-      T.1 ⊆ U ∧ hit F T.2 ∧ ∀ edge ∈ A, edge.1 ∈ U → edge.1 ∈ T.1 ∨ edge.2 ∈ T.2
-    let joined := fun (T : Finset (Fin n) × Finset (Fin t)) =>
-      hit G T.1 ∧ hit F T.2 ∧ ∀ edge ∈ A, s edge.1 ∈ T.1 ∨ edge.2 ∈ T.2
-    ∃ b : Nat,
-      (∀ l, (∃ U ∈ masks, ∃ T, residual U T ∧ T.1.sum a+T.2.card ≤ l) ↔ b ≤ l) ∧
-      (∀ l, (∃ T, joined T ∧ T.1.sum w+T.2.card ≤ K+l) ↔ b ≤ l) ∧
-      (Finset.univ.filter (fun T => joined T ∧ T.1.sum w+T.2.card = K+b)).card =
-        masks.sum (fun U => copies U *
-          (Finset.univ.filter (fun T => residual U T ∧ T.1.sum a+T.2.card = b)).card)
+      (w : Fin n → Nat) =>
+    (∀ i, w (s i) = a i) ∧ ∃ K : Nat,
+    (∀ l, (∃ C, hit G C ∧ C.sum w ≤ l) ↔ K ≤ l) ∧
+    ∀ (t : Nat) (A : Finset (Fin p × Fin t)) (F : Finset (Fin t × Fin t)), simple F →
+      let residual := fun (U : Finset (Fin p)) (T : Finset (Fin p) × Finset (Fin t)) =>
+        T.1 ⊆ U ∧ hit F T.2 ∧ ∀ edge ∈ A, edge.1 ∈ U → edge.1 ∈ T.1 ∨ edge.2 ∈ T.2
+      let joined := fun (T : Finset (Fin n) × Finset (Fin t)) =>
+        hit G T.1 ∧ hit F T.2 ∧ ∀ edge ∈ A, s edge.1 ∈ T.1 ∨ edge.2 ∈ T.2
+      ∃ b : Nat,
+        (∀ l, (∃ U ∈ masks, ∃ T, residual U T ∧ T.1.sum a+T.2.card ≤ l) ↔ b ≤ l) ∧
+        (∀ l, (∃ T, joined T ∧ T.1.sum w+T.2.card ≤ K+l) ↔ b ≤ l) ∧
+        (Finset.univ.filter (fun T => joined T ∧ T.1.sum w+T.2.card = K+b)).card =
+          masks.sum (fun U => copies U *
+            (Finset.univ.filter (fun T => residual U T ∧ T.1.sum a+T.2.card = b)).card)
   ∀ (n : Nat) (G : Finset (Fin n × Fin n)) (s : Fin p → Fin n) (w : Fin n → Nat),
-simple G → Function.Injective s →
-(ground G s w → ∃ (H : Finset (Fin (n+2*p) × Fin (n+2*p)))
-  (z : Fin p → Fin (n+2*p)) (v : Fin (n+2*p) → Nat),
-  simple H ∧ Function.Injective z ∧ pooled H z v ∧ ∀ d, budget H d ↔ budget G d) ∧
-(pooled G s w → ground G s w) := by
+  simple G → Function.Injective s →
+  (ground G s w → ∃ (H : Finset (Fin (n+2*p) × Fin (n+2*p)))
+    (z : Fin p → Fin (n+2*p)) (v : Fin (n+2*p) → Nat),
+    simple H ∧ Function.Injective z ∧ pooled H z v ∧ ∀ d, budget H d ↔ budget G d) ∧
+  (pooled G s w → ground G s w) := by
   intro hit simple budget p a copies ha masks hm ground pooled n G s w hs _
   constructor
   · intro hg
