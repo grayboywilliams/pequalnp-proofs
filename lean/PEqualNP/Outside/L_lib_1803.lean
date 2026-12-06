@@ -9,9 +9,9 @@ noncomputable def supp {α R : Type} [Fintype α] [Zero R] (f : α→R) : Finset
   classical exact Finset.univ.filter (fun X => f X≠0)
 
 theorem mem_supp {α R : Type} [Fintype α] [Zero R] (f : α→R) (X : α) :
-    X∈supp f ↔ f X≠0 := by simp [supp]
+      X∈supp f ↔ f X≠0 := by simp [supp]
 
-noncomputable def moment {α : Type} [Fintype α] [DecidableEq α] (f : Finset α→ℚ) (A : Finset α) : ℚ :=
+  noncomputable def moment {α : Type} [Fintype α] [DecidableEq α] (f : Finset α→ℚ) (A : Finset α) : ℚ :=
   ∑ X : Finset α, if A⊆X then f X else 0
 
 theorem support_nonempty {α R : Type} [Fintype α] [Zero R] (f : α→R) (h : f≠0) :
@@ -1060,36 +1060,36 @@ theorem counting {d : ℕ} {len : Fin d → ℕ} (W : Finset (Word d len)) (s K 
 end PEqualNP.Outside.L_lib_1803_aux
 
 theorem PEqualNP.Outside.L_lib_1803 :
-    letI : ∀ P : Prop, Decidable P := Classical.propDecidable
-∀ (h s : Nat), 0 < s → ∀ len : Fin h → Nat,
-let Word := (j : Fin h) → Fin (len j + 1)
+      letI : ∀ P : Prop, Decidable P := Classical.propDecidable
+  ∀ (h s : Nat), 0 < s → ∀ len : Fin h → Nat,
+  let Word := (j : Fin h) → Fin (len j + 1)
   let Pins := Finset (Fin h × Nat)
   let Probe := Pins × Pins
   ∀ W : Finset Word,
-let fits := fun (f : Word → Nat) =>
-  let supp := Finset.univ.filter (fun x => f x ≠ 0)
-  supp ⊆ W ∧ supp.card ≤ s
+  let fits := fun (f : Word → Nat) =>
+    let supp := Finset.univ.filter (fun x => f x ≠ 0)
+    supp ⊆ W ∧ supp.card ≤ s
   let legal := fun (a : Probe) =>
-  Disjoint a.1 a.2 ∧ ∀ u ∈ a.1 ∪ a.2, 0 < u.2 ∧ u.2 ≤ len u.1
+    Disjoint a.1 a.2 ∧ ∀ u ∈ a.1 ∪ a.2, 0 < u.2 ∧ u.2 ≤ len u.1
   let hit := fun (a : Probe) (x : Word) =>
-  (∀ u ∈ a.1, u.2 ≤ (x u.1).val) ∧ (∀ u ∈ a.2, (x u.1).val < u.2)
+    (∀ u ∈ a.1, u.2 ≤ (x u.1).val) ∧ (∀ u ∈ a.2, (x u.1).val < u.2)
   let ans := fun (f : Word → Nat) (a : Probe) => (Finset.univ.filter (hit a)).sum f
   let trace := fun (ask : List Nat → Probe) (f : Word → Nat) (z : List Nat) =>
-  ∀ i : Fin z.length, z.get i = ans f (ask (z.take i.val))
+    ∀ i : Fin z.length, z.get i = ans f (ask (z.take i.val))
   let recovers := fun (K : Nat) (ask : List Nat → Probe) (out : List Nat → Word → Nat) =>
-  ∀ f, fits f →
-    (∃ z : List Nat, z.length = K ∧ trace ask f z) ∧
-    (∀ z : List Nat, z.length = K → trace ask f z → out z = f)
+    ∀ f, fits f →
+      (∃ z : List Nat, z.length = K ∧ trace ask f z) ∧
+      (∀ z : List Nat, z.length = K → trace ask f z → out z = f)
   let w := min h (1 + Nat.log2 s)
   let L := (Finset.univ : Finset (Fin h)).sum
-  (fun j => if len j = 0 then 0 else 1 + Nat.log2 (len j))
+    (fun j => if len j = 0 then 0 else 1 + Nat.log2 (len j))
   let D := s*L
   (∃ ask out, (∀ z, legal (ask z) ∧ ((ask z).1 ∪ (ask z).2).card ≤ w) ∧
-  recovers (1+D) ask out) ∧
-(∃ ask out, (∀ z, legal (ask z) ∧ (ask z).2 = ∅ ∧ (ask z).1.card ≤ w) ∧
-  recovers (1+2^(min (h-1) (Nat.log2 s))*D) ask out) ∧
-(∀ (K : Nat) ask out, recovers K ask out → ∀ a : Nat,
-  a ≤ s → Nat.choose W.card a ≤ (a+1)^K) := by
+    recovers (1+D) ask out) ∧
+  (∃ ask out, (∀ z, legal (ask z) ∧ (ask z).2 = ∅ ∧ (ask z).1.card ≤ w) ∧
+    recovers (1+2^(min (h-1) (Nat.log2 s))*D) ask out) ∧
+  (∀ (K : Nat) ask out, recovers K ask out → ∀ a : Nat,
+    a ≤ s → Nat.choose W.card a ≤ (a+1)^K) := by
   intro h s hs len
   dsimp only
   intro W
