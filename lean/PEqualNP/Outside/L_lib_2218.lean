@@ -547,13 +547,13 @@ theorem PEqualNP.Outside.L_lib_2218 :
     letI : ∀ P : Prop, Decidable P := Classical.propDecidable
 ∀ a b n e z : Nat,
 let L := Fin a
-let R := Fin b
-let Board := Finset (L × R)
-let Site := Sum L R
-let Mask := Finset Site
-let Pin := Site → Option Bool
-let Reply := Option (Mask × Mask)
-let ans := fun (G : Board) (u : Pin) =>
+  let R := Fin b
+  let Board := Finset (L × R)
+  let Site := Sum L R
+  let Mask := Finset Site
+  let Pin := Site → Option Bool
+  let Reply := Option (Mask × Mask)
+  let ans := fun (G : Board) (u : Pin) =>
   let fam := (Finset.univ : Finset Mask).filter (fun W =>
     (∀ v, u v = none ∨ u v = some (decide (v ∈ W))) ∧
     ∀ i j, (i,j) ∈ G → Sum.inl i ∈ W → Sum.inr j ∈ W)
@@ -561,17 +561,17 @@ let ans := fun (G : Board) (u : Pin) =>
     (Finset.univ : Mask).filter (fun v => ∀ W ∈ fam, v ∈ W),
     (Finset.univ : Mask).filter (fun v => ∃ W ∈ fam, v ∈ W))
   else (none : Reply)
-∀ (l r : R → L), (∀ j, l j ≠ r j) →
+  ∀ (l r : R → L), (∀ j, l j ≠ r j) →
 let U := (Finset.univ : Board).filter (fun x => x.1 = l x.2 ∨ x.1 = r x.2)
-let T := Fin n → Option Reply
-let possible := fun (bad lost : Nat) =>
+  let T := Fin n → Option Reply
+  let possible := fun (bad lost : Nat) =>
   ∃ (pools : Fin n → Finset L) (g : T → Board), ∀ G ⊆ U, ∀ t : T,
     let pin := fun i : Fin n => Sum.elim
       (fun x : L => if x ∈ pools i then some true else none) (fun _ : R => none)
     ((Finset.univ : Finset (Fin n)).filter (fun i => (t i).isNone)).card ≤ lost →
     ((Finset.univ : Finset (Fin n)).filter (fun i => (t i).isSome ∧ t i ≠ some (ans G (pin i)))).card ≤ bad →
     g t = G
-(possible e z ↔ ∃ s : L → Finset (Fin n), ∀ j,
+  (possible e z ↔ ∃ s : L → Finset (Fin n), ∀ j,
   2*e+z < (s (l j) \ s (r j)).card ∧ 2*e+z < (s (r j) \ s (l j)).card) ∧
 (possible 0 0 ↔ ∃ c : L → Fin (Nat.choose n (n / 2)), ∀ j, c (l j) ≠ c (r j)) := by
   dsimp
