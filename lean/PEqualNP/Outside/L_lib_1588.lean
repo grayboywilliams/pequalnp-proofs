@@ -1072,11 +1072,11 @@ theorem PEqualNP.Outside.L_lib_1588 :
     (probe : Fin r → Finset (Fin m)),
 let bd := fun (F : Finset (Fin m)) => Finset.univ.filter (fun i : Fin n =>
   ((F.filter (fun e => u e = i)).card + (F.filter (fun e => v e = i)).card) % 2 = 1)
-let word := fun (F : Finset (Fin m)) => Finset.univ.filter
+ let word := fun (F : Finset (Fin m)) => Finset.univ.filter
   (fun j : Fin r => (F ∩ probe j).card % 2 = 1)
-let D := (((Finset.univ : Finset (Finset (Fin m))).filter
+ let D := (((Finset.univ : Finset (Finset (Fin m))).filter
   (fun F => bd F ⊆ eligible)).image word).card
-∃ (C : PEqualNP.CircuitLowerBounds.Circuit) (tap : Finset (Fin r) → Nat),
+ ∃ (C : PEqualNP.CircuitLowerBounds.Circuit) (tap : Finset (Fin r) → Nat),
   PEqualNP.MetaComplexity.Monotone2 C ∧
   PEqualNP.MetaComplexity.NestedCover.ReadsBack (m+n+2) C ∧
   C.size ≤ D * (17*(n+1)^3 + 4*(m+n) + 2*Nat.log2 D) ∧
