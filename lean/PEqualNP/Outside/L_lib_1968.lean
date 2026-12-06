@@ -212,33 +212,33 @@ theorem PEqualNP.Outside.L_lib_1968 :
     letI : ∀ P : Prop, Decidable P := Classical.propDecidable
 ∀ k b n m : Nat,
 let I := Fin k
-let Sites := Finset I
-let Row := I → Bool × Bool
-let Probe := I → (Option Bool × Option Bool)
-let Hist := Fin n → Option Row
-let Bits := Fin n → Bool
-let cost : Probe → Nat := fun u => Finset.univ.sum (fun i : I =>
+  let Sites := Finset I
+  let Row := I → Bool × Bool
+  let Probe := I → (Option Bool × Option Bool)
+  let Hist := Fin n → Option Row
+  let Bits := Fin n → Bool
+  let cost : Probe → Nat := fun u => Finset.univ.sum (fun i : I =>
   (if (u i).1.isSome then 1 else 0) + (if (u i).2.isSome then 1 else 0))
-let forced := fun u : Probe => (Finset.univ : Sites).filter (fun i =>
+  let forced := fun u : Probe => (Finset.univ : Sites).filter (fun i =>
   (u i).1 = some true ∧ (u i).2 = some false)
-let fits := fun (F : Sites) (u : Probe) (v : Row) => ∀ i,
+  let fits := fun (F : Sites) (u : Probe) (v : Row) => ∀ i,
   ((u i).1 = none ∨ (u i).1 = some (v i).1) ∧
   ((u i).2 = none ∨ (u i).2 = some (v i).2) ∧
   (i ∉ F → ((v i).1 = true → (v i).2 = true))
-let allowed := fun (F : Sites) (u : Probe) (o : Option Row) =>
+  let allowed := fun (F : Sites) (u : Probe) (o : Option Row) =>
   if forced u ⊆ F then ∃ v, o = some v ∧ fits F u v else o = none
-∀ (H : Finset Sites) (goal : Sites → Fin m → Prop) (fixed : Bool),
+  ∀ (H : Finset Sites) (goal : Sites → Fin m → Prop) (fixed : Bool),
 let rich := ∃ (f : Fin n → Hist → Probe) (g : Hist → Fin m),
   (∀ i t, cost (f i t) ≤ b) ∧
   (∀ (i : Fin n) (s t : Hist),
     (fixed = true ∨ ∀ j : Fin n, j < i → s j = t j) → f i s = f i t) ∧
   ∀ F ∈ H, ∀ t : Hist, (∀ i, allowed F (f i t) (t i)) → goal F (g t)
-let binary := ∃ (f : Fin n → Bits → Sites) (g : Bits → Fin m),
+  let binary := ∃ (f : Fin n → Bits → Sites) (g : Bits → Fin m),
   (∀ i t, 2*(f i t).card ≤ b) ∧
   (∀ (i : Fin n) (s t : Bits),
     (fixed = true ∨ ∀ j : Fin n, j < i → s j = t j) → f i s = f i t) ∧
   ∀ F ∈ H, ∀ t : Bits, (∀ i, t i = decide (f i t ⊆ F)) → goal F (g t)
-rich ↔ binary := by
+  rich ↔ binary := by
   intro k b n m
   dsimp only
   intro H goal fixed
