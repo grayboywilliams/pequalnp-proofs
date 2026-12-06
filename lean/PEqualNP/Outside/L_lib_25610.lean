@@ -700,3 +700,4 @@ let lines := (s+1)/2
     ext j; simp only [Finset.mem_filter,residue_mem,Finset.mem_range]
   rw [eq]
   exact cols r hr
+
