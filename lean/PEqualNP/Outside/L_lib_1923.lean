@@ -1326,9 +1326,9 @@ theorem exists_editors {X Q : Type} [Fintype X] [DecidableEq X] {n : ℕ} (p q :
 set_option maxHeartbeats 1400000 in
 
 theorem finish1923 :
-    letI : ∀ P : Prop, Decidable P := Classical.propDecidable
-∀ a q n z h : Nat,
-let X := Fin a
+      letI : ∀ P : Prop, Decidable P := Classical.propDecidable
+  ∀ a q n z h : Nat,
+  let X := Fin a
   let Query := Fin q
   let Obs := Option X
   let Trace := Fin n → Obs
@@ -1336,31 +1336,31 @@ let X := Fin a
   let rep := fun (s : Hist) (i : Fin n) => (s i).2
   let agrees := fun (i : Fin n) (s t : Hist) => ∀ j : Fin n, j < i → s j = t j
   let legalReport := fun (s : Hist) =>
-  ((Finset.univ : Finset (Fin n)).filter (fun i => rep s i = none)).card ≤ z ∧
-  ((Finset.univ : Finset (Fin n)).filter (fun i =>
-    (rep s i).isSome ∧ rep s i ≠ some (s i).1)).card ≤ h
+    ((Finset.univ : Finset (Fin n)).filter (fun i => rep s i = none)).card ≤ z ∧
+    ((Finset.univ : Finset (Fin n)).filter (fun i =>
+      (rep s i).isSome ∧ rep s i ≠ some (s i).1)).card ≤ h
   let Policy := Fin n → Trace → Query
   let causal := fun (f : Policy) => ∀ (i : Fin n) (s t : Trace),
-  (∀ j : Fin n, j < i → s j = t j) → f i s = f i t
+    (∀ j : Fin n, j < i → s j = t j) → f i s = f i t
   let valid := fun (p : Query → X → ℚ) (f : Policy) (μ : Hist → ℚ) =>
-  (∀ s, 0 ≤ μ s) ∧ Finset.univ.sum μ = 1 ∧ (∀ s, μ s ≠ 0 → legalReport s) ∧
-  ∀ (i : Fin n) (s : Hist) (x : X),
-    ((Finset.univ : Finset Hist).filter (fun t => agrees i s t ∧ (t i).1 = x)).sum μ =
-      ((Finset.univ : Finset Hist).filter (agrees i s)).sum μ * p (f i (rep s)) x
+    (∀ s, 0 ≤ μ s) ∧ Finset.univ.sum μ = 1 ∧ (∀ s, μ s ≠ 0 → legalReport s) ∧
+    ∀ (i : Fin n) (s : Hist) (x : X),
+      ((Finset.univ : Finset Hist).filter (fun t => agrees i s t ∧ (t i).1 = x)).sum μ =
+        ((Finset.univ : Finset Hist).filter (agrees i s)).sum μ * p (f i (rep s)) x
   ∀ (p₀ p₁ : Query → X → ℚ) (d : ℚ), 0 ≤ d → d ≤ 1 → 
-(∀ u, (∀ x, 0 ≤ p₀ u x ∧ 0 ≤ p₁ u x) ∧
-  Finset.univ.sum (p₀ u) = 1 ∧ Finset.univ.sum (p₁ u) = 1 ∧
-  (Finset.univ.sum (fun x => |p₀ u x - p₁ u x|)) ≤ 2*d) → 
-∀ f : Policy, causal f → 
-let visible := fun (μ : Hist → ℚ) (t : Trace) =>
-  ((Finset.univ : Finset Hist).filter (fun s => rep s = t)).sum μ
+  (∀ u, (∀ x, 0 ≤ p₀ u x ∧ 0 ≤ p₁ u x) ∧
+    Finset.univ.sum (p₀ u) = 1 ∧ Finset.univ.sum (p₁ u) = 1 ∧
+    (Finset.univ.sum (fun x => |p₀ u x - p₁ u x|)) ≤ 2*d) → 
+  ∀ f : Policy, causal f → 
+  let visible := fun (μ : Hist → ℚ) (t : Trace) =>
+    ((Finset.univ : Finset Hist).filter (fun s => rep s = t)).sum μ
   let gap := fun (μ ν : Hist → ℚ) =>
-  Finset.univ.sum (fun t => |visible μ t - visible ν t|)
+    Finset.univ.sum (fun t => |visible μ t - visible ν t|)
   let tail := ((Finset.range (n+1)).filter (fun k => z+2*h < k)).sum
-  (fun k => (n.choose k : ℚ)*d^k*(1-d)^(n-k))
+    (fun k => (n.choose k : ℚ)*d^k*(1-d)^(n-k))
   (∃ μ ν : Hist → ℚ, valid p₀ f μ ∧ valid p₁ f ν ∧ gap μ ν ≤ 2*tail) ∧
-((∃ x : X, ∀ u, p₀ u x = 0 ∧ p₁ u x = d) → 
-  ∀ μ ν : Hist → ℚ, valid p₀ f μ → valid p₁ f ν → 2*tail ≤ gap μ ν) := by
+  ((∃ x : X, ∀ u, p₀ u x = 0 ∧ p₁ u x = d) → 
+    ∀ μ ν : Hist → ℚ, valid p₀ f μ → valid p₁ f ν → 2*tail ≤ gap μ ν) := by
   intro a q n z h X Query Obs Trace Hist rep agrees legalReport Policy causal' valid p₀ p₁ d hd hD hExp f hf visible gap tail
   have hLegal (s : Hist) : legalReport s ↔ legalEdit z h s := by
     unfold legalReport legalEdit
@@ -1443,9 +1443,9 @@ end PEqualNP.Outside.L_lib_1923_aux
 
 
 theorem PEqualNP.Outside.L_lib_1923 :
-    letI : ∀ P : Prop, Decidable P := Classical.propDecidable
-∀ a q n z h : Nat,
-let X := Fin a
+      letI : ∀ P : Prop, Decidable P := Classical.propDecidable
+  ∀ a q n z h : Nat,
+  let X := Fin a
   let Query := Fin q
   let Obs := Option X
   let Trace := Fin n → Obs
@@ -1453,29 +1453,29 @@ let X := Fin a
   let rep := fun (s : Hist) (i : Fin n) => (s i).2
   let agrees := fun (i : Fin n) (s t : Hist) => ∀ j : Fin n, j < i → s j = t j
   let legalReport := fun (s : Hist) =>
-  ((Finset.univ : Finset (Fin n)).filter (fun i => rep s i = none)).card ≤ z ∧
-  ((Finset.univ : Finset (Fin n)).filter (fun i =>
-    (rep s i).isSome ∧ rep s i ≠ some (s i).1)).card ≤ h
+    ((Finset.univ : Finset (Fin n)).filter (fun i => rep s i = none)).card ≤ z ∧
+    ((Finset.univ : Finset (Fin n)).filter (fun i =>
+      (rep s i).isSome ∧ rep s i ≠ some (s i).1)).card ≤ h
   let Policy := Fin n → Trace → Query
   let causal := fun (f : Policy) => ∀ (i : Fin n) (s t : Trace),
-  (∀ j : Fin n, j < i → s j = t j) → f i s = f i t
+    (∀ j : Fin n, j < i → s j = t j) → f i s = f i t
   let valid := fun (p : Query → X → ℚ) (f : Policy) (μ : Hist → ℚ) =>
-  (∀ s, 0 ≤ μ s) ∧ Finset.univ.sum μ = 1 ∧ (∀ s, μ s ≠ 0 → legalReport s) ∧
-  ∀ (i : Fin n) (s : Hist) (x : X),
-    ((Finset.univ : Finset Hist).filter (fun t => agrees i s t ∧ (t i).1 = x)).sum μ =
-      ((Finset.univ : Finset Hist).filter (agrees i s)).sum μ * p (f i (rep s)) x
+    (∀ s, 0 ≤ μ s) ∧ Finset.univ.sum μ = 1 ∧ (∀ s, μ s ≠ 0 → legalReport s) ∧
+    ∀ (i : Fin n) (s : Hist) (x : X),
+      ((Finset.univ : Finset Hist).filter (fun t => agrees i s t ∧ (t i).1 = x)).sum μ =
+        ((Finset.univ : Finset Hist).filter (agrees i s)).sum μ * p (f i (rep s)) x
   ∀ (p₀ p₁ : Query → X → ℚ) (d : ℚ), 0 ≤ d → d ≤ 1 →
-(∀ u, (∀ x, 0 ≤ p₀ u x ∧ 0 ≤ p₁ u x) ∧
-  Finset.univ.sum (p₀ u) = 1 ∧ Finset.univ.sum (p₁ u) = 1 ∧
-  (Finset.univ.sum (fun x => |p₀ u x - p₁ u x|)) ≤ 2*d) →
-∀ f : Policy, causal f →
-let visible := fun (μ : Hist → ℚ) (t : Trace) =>
-  ((Finset.univ : Finset Hist).filter (fun s => rep s = t)).sum μ
+  (∀ u, (∀ x, 0 ≤ p₀ u x ∧ 0 ≤ p₁ u x) ∧
+    Finset.univ.sum (p₀ u) = 1 ∧ Finset.univ.sum (p₁ u) = 1 ∧
+    (Finset.univ.sum (fun x => |p₀ u x - p₁ u x|)) ≤ 2*d) →
+  ∀ f : Policy, causal f →
+  let visible := fun (μ : Hist → ℚ) (t : Trace) =>
+    ((Finset.univ : Finset Hist).filter (fun s => rep s = t)).sum μ
   let gap := fun (μ ν : Hist → ℚ) =>
-  Finset.univ.sum (fun t => |visible μ t - visible ν t|)
+    Finset.univ.sum (fun t => |visible μ t - visible ν t|)
   let tail := ((Finset.range (n+1)).filter (fun k => z+2*h < k)).sum
-  (fun k => (n.choose k : ℚ)*d^k*(1-d)^(n-k))
+    (fun k => (n.choose k : ℚ)*d^k*(1-d)^(n-k))
   (∃ μ ν : Hist → ℚ, valid p₀ f μ ∧ valid p₁ f ν ∧ gap μ ν ≤ 2*tail) ∧
-((∃ x : X, ∀ u, p₀ u x = 0 ∧ p₁ u x = d) →
-  ∀ μ ν : Hist → ℚ, valid p₀ f μ → valid p₁ f ν → 2*tail ≤ gap μ ν) := by
+  ((∃ x : X, ∀ u, p₀ u x = 0 ∧ p₁ u x = d) →
+    ∀ μ ν : Hist → ℚ, valid p₀ f μ → valid p₁ f ν → 2*tail ≤ gap μ ν) := by
   exact PEqualNP.Outside.L_lib_1923_aux.finish1923
